@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cek Data Budaya - Jelajah Nusantara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --abu: #C8D0DA; --muda: #EEF0F3; }
+    * { box-sizing: border-box; margin: 0; }
+    body { font-family: "Poppins", system-ui, sans-serif; background: var(--abu); color: #000; min-height: 100vh; padding: 2rem 5.6vw 3rem; }
+    h1 { font-weight: 800; font-size: clamp(1.4rem, 2.4vw, 2.2rem); }
+    .sub { font-weight: 500; margin: .25rem 0 1.5rem; }
+    .kartu { background: #fff; border-radius: 1.5rem; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    h2 { font-weight: 700; font-size: 1.05rem; margin-bottom: .6rem; }
+    .ringkas { font-size: 1.05rem; line-height: 1.6; }
+    .ok { color: #1c6b3a; font-weight: 600; } .awas { color: #a15b00; font-weight: 600; } .salah { color: #b3261e; font-weight: 600; }
+    ul.catatan { list-style: none; padding: 0; font-size: .9rem; line-height: 1.55; }
+    ul.catatan li { padding: .45rem .75rem; border-radius: .6rem; margin-bottom: .4rem; background: var(--muda); }
+    ul.catatan li.error { background: #fde8e6; } ul.catatan li.peringatan { background: #fff1d9; }
+    .tabel-bungkus { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--muda); white-space: nowrap; }
+    th { font-weight: 600; background: var(--muda); position: sticky; top: 0; }
+    tr.pulau td { font-weight: 700; background: #f6f8fa; text-transform: capitalize; }
+    td.angka { text-align: center; }
+    .nol { color: #b7bec8; }
+    code { font: 500 .8rem ui-monospace, Consolas, monospace; background: var(--muda); padding: .15rem .45rem; border-radius: .4rem; }
+    button, a.tombol { font: 600 .78rem "Poppins", sans-serif; padding: .3rem .8rem; background: var(--abu); border: 0; border-radius: 999px; cursor: pointer; text-decoration: none; color: #000; }
+    button:hover, a.tombol:hover { filter: brightness(.95); }
+    .atas { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .5rem; }
+    .kode-baris { display: block; margin-top: .4rem; padding: .6rem .8rem; background: var(--muda); border-radius: .6rem; font: 500 .8rem ui-monospace, Consolas, monospace; word-break: break-word; }
+  </style>
+
+  <!-- Tangkap kesalahan penulisan di data-budaya.js (harus dipasang SEBELUM file datanya dimuat) -->
+  <script>
+    window.__galatSkrip = [];
+    window.addEventListener("error", function (e) {
+      if (e.filename && /data-budaya\.js/.test(e.filename)) window.__galatSkrip.push({ baris: e.lineno, kolom: e.colno, pesan: e.message });
+    });
+  </script>
+</head>
+<body>
+  <h1>Cek Data Budaya</h1>
+  <p class="sub">Pastikan isian di <code>data-budaya.js</code> terbaca dengan benar. Muat ulang halaman ini setiap selesai mengedit (Ctrl+Shift+R).</p>
+
+  <section class="kartu">
+    <h2>Ringkasan</h2>
+    <div class="ringkas" id="ringkas">Memeriksa…</div>
+    <div class="atas">
+      <a class="tombol" href="index.html">Beranda</a>
+      <a class="tombol" href="jelajah.html">Coba lewat aplikasi</a>
+    </div>
+  </section>
+
+  <section class="kartu" id="kartu-catatan" hidden>
+    <h2>Yang perlu diperbaiki</h2>
+    <ul class="catatan" id="catatan"></ul>
+  </section>
+
+  <section class="kartu" id="kartu-link">
+    <h2>Link tampilan 3D (dari link-3d.js)</h2>
+    <p style="font-size:.85rem; margin-bottom:.75rem">Satu link per kategori. <b>Kode QR</b> adalah isi QR untuk flashcard kategori itu (atau QR boleh langsung berisi link-nya).</p>
+    <div class="tabel-bungkus">
+      <table>
+        <thead><tr><th>Provinsi</th><th>Kategori</th><th>Kode QR</th><th>Link</th></tr></thead>
+        <tbody id="isi-link"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kartu">
+    <h2>Semua provinsi dan jumlah item yang terisi</h2>
+    <p style="font-size:.85rem; margin-bottom:.75rem">Kolom <b>Nama di data</b> adalah penulisan resmi untuk <code>data-budaya.js</code>. Tombol <b>Salin kerangka</b> menyalin contoh isian siap tempel untuk provinsi itu.</p>
+    <div class="tabel-bungkus">
+      <table>
+        <thead><tr><th>Provinsi</th><th>Nama di data</th><th>Pakaian</th><th>Rumah</th><th>Alat musik</th><th>Makanan</th><th></th></tr></thead>
+        <tbody id="isi-tabel"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="provinsi-data.js"></script>
+  <script src="data-budaya.js" onerror="window.__dataTidakAda = true"></script>
+  <script src="link-3d.js"></script>
+  <script src="budaya-logika.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const jadikanSlug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const KAT = window.KATEGORI_BUDAYA || ["pakaian", "rumah", "alat-musik", "makanan"];
+
+    /* ---------- Tabel semua provinsi ---------- */
+    let terisi = 0, totalItem = 0;
+    const tbody = $("isi-tabel");
+    for (const [pulauSlug, pulau] of Object.entries(window.DATA_PROVINSI || {})) {
+      const baris = document.createElement("tr");
+      baris.className = "pulau";
+      baris.innerHTML = `<td colspan="7">${pulau.nama}</td>`;
+      tbody.appendChild(baris);
+
+      for (const p of pulau.provinsi) {
+        const kunci = jadikanSlug(p.nama);
+        const data = window.DATA_BUDAYA[kunci] || {};
+        const jumlah = KAT.map((k) => (data[k] || []).length);
+        const sum = jumlah.reduce((a, b) => a + b, 0);
+        if (sum) terisi++;
+        totalItem += sum;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${p.nama}</td><td><code>${kunci}</code></td>` +
+          jumlah.map((n) => `<td class="angka ${n ? "ok" : "nol"}">${n ? n : "–"}</td>`).join("") +
+          `<td></td>`;
+        const sel = tr.lastElementChild;
+
+        const salin = document.createElement("button");
+        salin.textContent = "Salin kerangka";
+        salin.addEventListener("click", () => {
+          const teks = `  "${kunci}": {\n` +
+            KAT.map((k) => `    "${k}": [\n      { nama: "", deskripsi: "" },\n    ],\n`).join("") +
+            `  },\n`;
+          const selesai = () => { salin.textContent = "Tersalin ✓"; setTimeout(() => (salin.textContent = "Salin kerangka"), 1500); };
+          if (navigator.clipboard) navigator.clipboard.writeText(teks).then(selesai, () => prompt("Salin teks ini:", teks));
+          else prompt("Salin teks ini:", teks);
+        });
+        const lihat = document.createElement("a");
+        lihat.className = "tombol";
+        lihat.style.marginLeft = ".4rem";
+        lihat.textContent = "Lihat";
+        lihat.href = `provinsi.html?pulau=${pulauSlug}&provinsi=${encodeURIComponent(p.nama)}`;
+        sel.append(salin, lihat);
+        tbody.appendChild(tr);
+      }
+    }
+
+    /* ---------- Link 3D ---------- */
+    const NAMA_KAT = { "pakaian": "Pakaian", "rumah": "Rumah", "alat-musik": "Alat musik", "makanan": "Makanan" };
+    const rapiNama = (s) => s.split("-").map((k) => k.charAt(0).toUpperCase() + k.slice(1)).join(" ");
+    let jumlahLink = 0;
+    const tbLink = $("isi-link");
+    const peta3d = window.LINK_3D_RAPI || {};
+    const provDenganLink = Object.keys(peta3d);
+    provDenganLink.forEach((prov) => {
+      KAT.forEach((k) => {
+        const url = peta3d[prov][k];
+        if (url) jumlahLink++;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${rapiNama(prov)}</td><td>${NAMA_KAT[k]}</td><td><code>${prov}-${k}</code></td>` +
+          `<td>${url ? `<a href="${url}" target="_blank" rel="noopener" style="word-break:break-all">${url}</a>` : '<span class="nol">belum diisi</span>'}</td>`;
+        tbLink.appendChild(tr);
+      });
+    });
+    if (!provDenganLink.length) tbLink.innerHTML = '<tr><td colspan="4" class="nol">Belum ada link 3D. Isi di link-3d.js.</td></tr>';
+
+    /* ---------- Ringkasan & catatan ---------- */
+    const ringkas = $("ringkas");
+    const catatan = window.GALAT_DATA || [];
+    const jumlahError = catatan.filter((c) => c.tingkat === "error").length;
+    const jumlahPeringatan = catatan.filter((c) => c.tingkat === "peringatan").length;
+
+    if (window.__dataTidakAda) {
+      ringkas.innerHTML = '<span class="salah">File data-budaya.js tidak ditemukan.</span> Pastikan file itu ada di folder yang sama dengan halaman ini.';
+    } else if (window.__galatSkrip.length || window.DATA_BUDAYA_ASLI === undefined) {
+      const g = window.__galatSkrip[0];
+      ringkas.innerHTML = `<span class="salah">Ada kesalahan penulisan di data-budaya.js, sehingga seluruh isiannya tidak terbaca.</span><br>` +
+        (g ? `Letaknya sekitar <b>baris ${g.baris}</b>: <code>${g.pesan.replace(/</g, "&lt;")}</code>`
+           : `Tekan F12 lalu buka tab <b>Console</b> untuk melihat pesan kesalahan beserta nomor barisnya.`) +
+        `<span class="kode-baris">Biasanya penyebabnya: kurang koma di akhir sebuah blok atau item, kurang atau kelebihan kurung } ] , tanda kutip yang tidak berpasangan, ` +
+        `atau teks yang tertinggal di luar kurung. Periksa baris itu dan baris di atasnya.</span>`;
+    } else {
+      ringkas.innerHTML = `<span class="${jumlahError ? "salah" : "ok"}">${jumlahError ? "Data terbaca, tapi ada isian yang salah." : "Data terbaca dengan baik."}</span><br>` +
+        `${terisi} dari 38 provinsi sudah terisi, total ${totalItem} item. ${jumlahLink} link 3D terbaca.` +
+        (jumlahPeringatan ? ` <span class="awas">${jumlahPeringatan} peringatan.</span>` : "");
+    }
+
+    const daftar = catatan.filter((c) => c.tingkat !== "info" || true);
+    if (daftar.length) {
+      $("kartu-catatan").hidden = false;
+      const ul = $("catatan");
+      const urut = { error: 0, peringatan: 1, info: 2 };
+      daftar.sort((a, b) => urut[a.tingkat] - urut[b.tingkat]).forEach((c) => {
+        const li = document.createElement("li");
+        li.className = c.tingkat;
+        li.textContent = (c.tingkat === "error" ? "Salah: " : c.tingkat === "peringatan" ? "Perhatian: " : "Info: ") + c.pesan;
+        ul.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>

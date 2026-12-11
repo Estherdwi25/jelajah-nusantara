@@ -1,0 +1,70 @@
+/* =====================================================================
+   TAMPILAN PETA (dipakai halaman pertama dan halaman pilih pulau, supaya persis sama)
+   ===================================================================== */
+:root {
+  --laut: #BFE3F5;
+  --darat: #A9DDA0;
+  --darat-terang: #C4EFBB;
+}
+
+.peta {
+  position: fixed;
+  inset: 0;
+  padding: 4vh 3vw;
+  background: var(--laut);
+  transform-origin: 45% 70%;        /* arah zoom saat tombol Main ditekan */
+}
+.peta svg { position: relative; z-index: 1; width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* di halaman pertama peta hanya hiasan: tidak bisa disentuh */
+#svg-peta:not([data-interaktif]) { pointer-events: none; }
+
+/* gambar peta latar (opsional) */
+.latar-peta {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---------- Pulau ---------- */
+.pulau {
+  outline: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .25s ease, filter .25s ease, opacity .6s ease;
+}
+.pulau path {
+  fill: var(--isi-pulau, var(--darat));
+  stroke: var(--isi-pulau, var(--darat));   /* garis setebal ini memperluas area sentuh pulau kecil */
+  stroke-width: 4;
+  stroke-linejoin: round;
+  transition: fill .25s ease, stroke .25s ease;
+}
+
+/* timbul sedikit + bercahaya sedikit (hanya aktif di halaman pilih pulau) */
+.pulau:hover,
+.pulau:focus-visible {
+  transform: translateY(-6px) scale(1.025);
+  filter: drop-shadow(0 10px 6px rgba(18, 59, 43, .35))
+          drop-shadow(0 0 10px rgba(255, 255, 200, .95));
+}
+.pulau:hover path,
+.pulau:focus-visible path {
+  fill: var(--sorot-pulau, var(--darat-terang));
+  stroke: var(--sorot-pulau, var(--darat-terang));
+}
+
+/* Kalau gambar peta latar ada: bentuk pulau transparan, hanya menyala saat disentuh */
+body.peta-gambar {
+  --isi-pulau: transparent;
+  --sorot-pulau: rgba(196, 239, 187, .6);
+}
+
+@media (max-width: 800px) {
+  .peta { padding: 18vh 2vw; }
+}

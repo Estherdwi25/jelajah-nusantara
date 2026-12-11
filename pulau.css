@@ -1,0 +1,174 @@
+
+:root {
+  --laut: #BFE3F5;
+  --tinta: #123B2B;
+  --kaca-garis: rgba(255, 255, 255, .7);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  color: var(--tinta);
+  background: var(--laut);
+  overflow: hidden;
+}
+
+/* ---------- Peta ---------- */
+.peta {
+  position: fixed;
+  inset: 0;
+  padding: 15vh 8vw 11vh;
+  background: var(--laut);
+  animation: tiba .8s ease-out both; /* muncul halus, lanjutan zoom dari halaman peta */
+}
+.peta svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+@keyframes tiba {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* judul & tombol muncul menyusul */
+.judul-pulau, .tombol.kembali, .atribusi { animation: menyusul .6s .35s ease-out both; }
+@keyframes menyusul { from { opacity: 0; } to { opacity: 1; } }
+
+/* perpindahan halaman yang mulus (harus sama dengan halaman peta) */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: .7s; }
+
+/* ---------- Provinsi ---------- */
+.provinsi {
+  outline: none;
+  stroke: #fff;                    /* garis batas antarprovinsi */
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  fill-rule: evenodd;
+}
+.provinsi.tersorot { opacity: 0; }  /* digantikan salinannya yang timbul */
+
+/* salinan yang timbul: naik sedikit + bercahaya sedikit */
+.sorot {
+  stroke: #fff;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  fill-rule: evenodd;
+  transition: transform .22s ease, filter .22s ease;
+}
+.sorot.naik {
+  transform: translateY(calc(var(--angkat) * -1)) scale(1.03);
+  filter: drop-shadow(0 var(--angkat) calc(var(--angkat) * .8) rgba(18, 59, 43, .4))
+          drop-shadow(0 0 calc(var(--angkat) * 1.2) rgba(255, 255, 210, .95))
+          brightness(1.07);
+}
+
+/* ---------- Nama provinsi ---------- */
+.label-provinsi {
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 20;
+  padding: .45rem 1.1rem;
+  font: 800 1.15rem "Poppins", sans-serif;
+  color: var(--tinta);
+  background: rgba(255, 255, 255, .6);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--kaca-garis);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(18, 59, 43, .2);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.label-provinsi.tampil { opacity: 1; }
+
+/* ---------- Judul, tombol, atribusi ---------- */
+.judul-pulau {
+  position: fixed;
+  top: 1.75rem; left: 50%;
+  transform: translateX(-50%);
+  padding: .35rem 2rem;
+  font: 800 clamp(1.5rem, 3vw, 2.4rem) "Poppins", sans-serif;
+  background: rgba(255, 255, 255, .45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--kaca-garis);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tombol {
+  font: 600 1.15rem "Poppins", sans-serif;
+  color: var(--tinta);
+  text-decoration: none;
+  background: rgba(255, 255, 255, .5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--kaca-garis);
+  border-radius: 999px;
+  padding: .75rem 2.5rem;
+  transition: background .2s;
+}
+.tombol:hover { background: rgba(255, 255, 255, .85); }
+.tombol:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.tombol.kembali { position: fixed; left: 2rem; bottom: 2rem; }
+
+.atribusi {
+  position: fixed;
+  right: 1.25rem; bottom: .75rem;
+  max-width: 40ch;
+  font-size: .7rem;
+  text-align: right;
+  opacity: .6;
+}
+
+/* ---------- Saat provinsi dipilih (zoom buram) ---------- */
+body.berangkat .provinsi { pointer-events: none; }
+body.berangkat .judul-pulau,
+body.berangkat .tombol.kembali,
+body.berangkat .atribusi,
+body.berangkat .label-provinsi {
+  animation: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+
+/* ---------- Pesan galat ---------- */
+.galat {
+  max-width: 28rem;
+  margin: 12vh auto 0;
+  padding: 2rem;
+  text-align: center;
+  background: rgba(255, 255, 255, .6);
+  border: 1px solid var(--kaca-garis);
+  border-radius: 1.5rem;
+}
+.galat h2 { font-family: "Poppins", sans-serif; margin-bottom: .5rem; }
+.galat p { line-height: 1.5; }
+
+/* ---------- Peredup (kecerahan) ---------- */
+.peredup {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+@media (max-width: 800px) {
+  .peta { padding: 18vh 3vw 14vh; }
+  .tombol.kembali { left: 1rem; bottom: 1rem; }
+  .atribusi { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peta, .judul-pulau, .tombol.kembali, .atribusi { animation: none; }
+  .sorot { transition-duration: .01s; }
+}

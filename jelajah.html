@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilih Pulau - Jelajah Nusantara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="peta.css">
+  <link rel="stylesheet" href="jelajah.css">
+  <link rel="stylesheet" href="gambar.css">
+</head>
+<body>
+
+  <div class="peta" id="peta">
+    <!-- RUANG GAMBAR PETA (latar). >>> Taruh gambarmu di: gambar/peta-indonesia.png
+         Kalau gambar ada, bentuk pulau di bawah ini otomatis menjadi transparan dan hanya
+         menyala saat disentuh kursor. Kalau belum ada, bentuk pulau hijau tetap tampil. -->
+    <img class="latar-peta" src="gambar/peta-indonesia.png" alt="" onerror="this.remove()">
+
+    <svg id="svg-peta" data-interaktif viewBox="0 0 1004 381" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Peta Indonesia"></svg>
+  </div>
+
+  <!-- RUANG LOGO. >>> Taruh gambarmu di: gambar/logo.png -->
+  <div class="logo-utama" data-slot="gambar/logo.png" data-label="Logo" data-alt="Logo Jelajah Nusantara"></div>
+
+  <p class="petunjuk">Pilih pulau yang ingin kamu jelajahi</p>
+
+  <!-- Nama pulau yang mengikuti kursor -->
+  <div class="label-pulau" id="label-pulau" aria-hidden="true"></div>
+
+  <!-- RUANG GAMBAR MATA ANGIN (pojok kanan bawah). >>> Taruh gambarmu di: gambar/mata-angin.png
+       Kalau belum ada, tampil mata angin sederhana bawaan (U = Utara, T = Timur, S = Selatan, B = Barat). -->
+  <div class="mata-angin" aria-hidden="true">
+    <img src="gambar/mata-angin.png" alt="" onerror="this.remove()">
+    <svg class="mata-angin-bawaan" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="33" fill="rgba(255,255,255,.4)" stroke="#123B2B" stroke-width="2"/>
+      <path d="M50 20 L56 44 L44 44Z" fill="#123B2B"/>
+      <path d="M50 80 L56 56 L44 56Z" fill="#fff" stroke="#123B2B" stroke-width="1.5"/>
+      <path d="M80 50 L56 44 L56 56Z" fill="#fff" stroke="#123B2B" stroke-width="1.5"/>
+      <path d="M20 50 L44 44 L44 56Z" fill="#fff" stroke="#123B2B" stroke-width="1.5"/>
+      <circle cx="50" cy="50" r="3" fill="#123B2B"/>
+      <g font-family="Poppins, sans-serif" font-weight="700" font-size="11" fill="#123B2B" text-anchor="middle">
+        <text x="50" y="13">U</text><text x="91" y="54">T</text><text x="50" y="96">S</text><text x="9" y="54">B</text>
+      </g>
+    </svg>
+  </div>
+
+  <a class="tombol kembali" href="index.html" data-tombol="kembali">Kembali</a>
+
+  <!-- Lapisan peredup (kecerahan dari pengaturan) -->
+  <div class="peredup" id="peredup"></div>
+
+  <script src="kursor.js"></script>
+  <script src="gambar.js"></script>
+  <script src="umum.js"></script>
+  <script src="peta.js"></script>
+  <script src="jelajah.js"></script>
+</body>
+</html>

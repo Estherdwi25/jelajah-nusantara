@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jelajah Nusantara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="transisi.css">
+  <link rel="stylesheet" href="budaya.css">
+  <link rel="stylesheet" href="gambar.css">
+</head>
+<body>
+
+  <div class="halaman zoom-masuk zoom-keluar" id="halaman">
+    <div class="bingkai">
+
+      <div class="konten" id="konten">
+        <h1 class="judul" id="nama-provinsi">Provinsi</h1>
+
+        <section class="kartu-grid" aria-label="Kategori budaya">
+
+          <a class="kartu" data-kategori="pakaian" href="#">
+            <div class="gambar">
+              <img alt="">
+              <svg class="cadangan" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8 8 14l4 8 4-2v20h16V20l4 2 4-8-8-6c-2 4-6 6-8 6s-6-2-8-6z"/></svg>
+            </div>
+            <div class="label">Pakaian Tradisional</div>
+          </a>
+
+          <a class="kartu" data-kategori="rumah" href="#">
+            <div class="gambar">
+              <img alt="">
+              <svg class="cadangan" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24 24 8l19 16M11 20v21h26V20M20 41V30h8v11"/></svg>
+            </div>
+            <div class="label">Rumah Tradisional</div>
+          </a>
+
+          <a class="kartu" data-kategori="alat-musik" href="#">
+            <div class="gambar">
+              <img alt="">
+              <svg class="cadangan" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="21" r="14"/><circle cx="24" cy="21" r="5"/><path d="M12 42l6-9M36 42l-6-9"/></svg>
+            </div>
+            <div class="label">Alat Musik Tradisional</div>
+          </a>
+
+          <a class="kartu" data-kategori="makanan" href="#">
+            <div class="gambar">
+              <img alt="">
+              <svg class="cadangan" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h36a18 18 0 0 1-36 0z"/><path d="M18 8c-3 3 3 5 0 9M26 8c-3 3 3 5 0 9M34 8c-3 3 3 5 0 9"/></svg>
+            </div>
+            <div class="label">Makanan Khas Daerah</div>
+          </a>
+
+        </section>
+      </div>
+
+      <div class="aksi" id="aksi">
+        <a class="tombol" id="btn-kembali" href="pulau.html" data-tombol="kembali">Kembali</a>
+        <a class="tombol" href="index.html" data-tombol="beranda">Beranda</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="kursor.js"></script>
+  <script src="gambar.js"></script>
+  <script src="umum.js"></script>
+  <script src="provinsi-data.js"></script>
+  <script src="provinsi.js"></script>
+</body>
+</html>
